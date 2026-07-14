@@ -2,7 +2,7 @@ names:
 - bird
 - drone
 nc: 2
-path: C:\Swayam\Codes\Internship\Aerial Object Detection\object_detection_dataset
+path: /home/manoj/Project/Labmentix/arial-object-classification/object_detection_dataset
 test: test/images
 train: train/images
 val: valid/images

@@ -49,9 +49,12 @@ st.markdown("""
 @st.cache_resource
 def load_classifier():
     import tensorflow as tf
-    model_path = 'best_model.h5'
+    model_path = 'models/best_model.keras'
     if not Path(model_path).exists():
-        return None
+        # Fallback to .h5 if .keras doesn't exist
+        model_path = 'models/best_model.h5'
+        if not Path(model_path).exists():
+            return None
     try:
         return tf.keras.models.load_model(model_path)
     except Exception as e:
@@ -62,7 +65,7 @@ def load_classifier():
 def load_yolo():
     try:
         from ultralytics import YOLO
-        weights = 'yolo_best.pt'
+        weights = 'models/yolo_best.pt'
         if not Path(weights).exists():
             return None
         return YOLO(weights)
@@ -73,8 +76,8 @@ def load_yolo():
 
 @st.cache_data
 def load_class_indices():
-    if Path('class_indices.json').exists():
-        with open('class_indices.json') as f:
+    if Path('models/class_indices.json').exists():
+        with open('models/class_indices.json') as f:
             return json.load(f)
     return {'bird': 0, 'drone': 1}
 
@@ -142,13 +145,13 @@ with st.sidebar:
         total_params = classifier.count_params()
         st.caption(f"Parameters: {total_params:,}")
     else:
-        st.error("❌ best_model.h5 not found\nRun notebooks 02 & 03 first.")
+        st.error("❌ models/best_model.keras not found\nRun notebooks 02 & 03 first.")
 
     if use_yolo:
         if yolo_model:
             st.success("✅ YOLOv8 loaded")
         else:
-            st.warning("⚠️ yolo_best.pt not found\nRun notebook 04 first.")
+            st.warning("⚠️ models/yolo_best.pt not found\nRun notebook 04 first.")
 
     st.markdown("---")
     st.markdown("### 📁 Classes")
@@ -222,7 +225,7 @@ with tab1:
                             f"{d['bbox'][2]}, {d['bbox'][3]}]`"
                         )
             else:
-                st.warning("Load best_model.h5 first by running notebooks 02 & 03.")
+                st.warning("Load models/best_model.keras first by running notebooks 02 & 03.")
 
 # ── Tab 2: Batch Analysis ──────────────────────────────────────────
 with tab2:

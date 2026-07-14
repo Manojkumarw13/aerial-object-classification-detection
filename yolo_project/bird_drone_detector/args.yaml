@@ -107,4 +107,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: botsort.yaml
-save_dir: C:\Swayam\Codes\Proctoring Software\runs\detect\yolo_project\bird_drone_detector
+save_dir: C:\Manoj\Codes\Proctoring Software\runs\detect\yolo_project\bird_drone_detector

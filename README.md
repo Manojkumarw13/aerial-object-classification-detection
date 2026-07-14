@@ -6,17 +6,27 @@ Deep learning pipeline for classifying and detecting birds and drones in aerial 
 
 ```
 aerial_detection/
-├── 01_data_exploration.ipynb    # Phase 1 & 2: EDA + Augmentation preview
-├── 02_model_training.ipynb      # Phase 3 & 4: Custom CNN + Transfer Learning
-├── 03_evaluation.ipynb          # Phase 5: Confusion matrix, ROC, comparison
-├── 04_yolov8.ipynb              # Phase 6: YOLOv8 object detection (optional)
-├── app.py                       # Phase 7: Streamlit web app
+├── notebooks/                     # Jupyter Notebooks for training & analysis
+│   ├── 01_data_exploration.ipynb  # Phase 1 & 2: EDA + Augmentation preview
+│   ├── 02_model_training.ipynb    # Phase 3 & 4: Custom CNN + Transfer Learning
+│   ├── 03_evaluation.ipynb        # Phase 5: Confusion matrix, ROC, comparison
+│   └── 04_yolov8.ipynb            # Phase 6: YOLOv8 object detection (optional)
+├── models/                        # Saved model weights & configuration files
+│   ├── best_model.keras           # Selected best classifier model
+│   ├── custom_cnn_best.keras      # Best weights for Custom CNN
+│   ├── custom_cnn_final.h5        # Final Custom CNN model
+│   ├── class_indices.json         # Class index mappings
+│   └── yolo_best.pt               # YOLOv8 best weights
+├── reports/                       # Visualizations, charts, and metrics comparison
+│   ├── Charts/
+│   └── model_comparison.csv
+├── app.py                         # Streamlit web app
 ├── requirements.txt
-├── classification_dataset/      # ← YOUR DATASET HERE
+├── classification_dataset/        # ← YOUR CLASSIFICATION DATASET HERE
 │   ├── TRAIN/bird/  TRAIN/drone/
 │   ├── VALID/bird/  VALID/drone/
 │   └── TEST/bird/   TEST/drone/
-└── object_detection_Dataset/    # ← YOUR YOLO DATASET HERE
+└── object_detection_dataset/      # ← YOUR YOLO DETECTION DATASET HERE
     ├── train/images/ train/labels/
     ├── valid/images/ valid/labels/
     └── test/images/  test/labels/
@@ -31,14 +41,14 @@ pip install -r requirements.txt
 
 ### 2. Place your datasets
 - Put `classification_dataset/` folder in project root
-- Put `object_detection_Dataset/` folder in project root
+- Put `object_detection_dataset/` folder in project root
 
-### 3. Run notebooks in order
+### 3. Run notebooks in order (from the `notebooks/` directory)
 ```
-01_data_exploration.ipynb   → Explore data, see augmentations
-02_model_training.ipynb     → Train Custom CNN + EfficientNetB0
-03_evaluation.ipynb         → Evaluate, compare, save best_model.h5
-04_yolov8.ipynb             → Train YOLOv8, save yolo_best.pt
+notebooks/01_data_exploration.ipynb   → Explore data, see augmentations
+notebooks/02_model_training.ipynb     → Train Custom CNN + EfficientNetB0
+notebooks/03_evaluation.ipynb         → Evaluate, compare, save best_model.keras
+notebooks/04_yolov8.ipynb             → Train YOLOv8, save yolo_best.pt
 ```
 
 ### 4. Launch Streamlit app
